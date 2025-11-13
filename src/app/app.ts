@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
+import { SiteMap } from './components/site-map/site-map';
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [SiteMap],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
