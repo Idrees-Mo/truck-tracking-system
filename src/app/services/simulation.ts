@@ -29,6 +29,8 @@ export class Simulation implements OnDestroy {
 
   // Move to either loading or dump zone
   private currentTarget: { x: number; y: number; zone: 'LOADING' | 'DUMP' } | null = null;
+  private isAtTarget = false;
+  private timeAtTarget = 0;
 
   constructor() {}
 
@@ -42,6 +44,8 @@ export class Simulation implements OnDestroy {
       this.truck.x = this.loadingZone.x;
       this.truck.y = this.loadingZone.y;
       this.updateTruckStatus('LOADING');
+      this.timeAtTarget = 0;
+      this.isAtTarget = true;
     }
 
     // Update truck position every 2 seconds as per assignment requirement with Interval Operator
@@ -56,6 +60,8 @@ export class Simulation implements OnDestroy {
 
     this.isRunning = false;
     this.currentTarget = null;
+    this.isAtTarget = false;
+    this.timeAtTarget = 0;
 
     if (this.simulationSubscription) {
       this.simulationSubscription.unsubscribe();
@@ -87,20 +93,68 @@ export class Simulation implements OnDestroy {
     this.truckUpdateSubject.next(this.getTruck());
   }
 
-  // For now simple logic to move truck from loading to dump zone
   private updateTruck(): void {
-    if (this.truck.status === 'LOADING') {
-      // After loading, go to dump zone
-      this.currentTarget = {
-        x: this.dumpZone.x,
-        y: this.dumpZone.y,
-        zone: 'DUMP',
-      };
-      this.updateTruckStatus('HAULING');
+    const currentX = this.truck.x;
+    const currentY = this.truck.y;
+
+    // If we're at a target zone and performing an action
+    if (this.isAtTarget) {
+      this.timeAtTarget++;
+
+      // Stay a little longer at target to simulate loading/dumping
+      if (this.timeAtTarget >= 1) {
+        this.isAtTarget = false;
+        this.timeAtTarget = 0;
+
+        // Determine next target either loading or dump zone
+        if (this.truck.status === 'LOADING') {
+          // After loading, go to dump zone
+          this.currentTarget = {
+            x: this.dumpZone.x,
+            y: this.dumpZone.y,
+            zone: 'DUMP',
+          };
+          this.updateTruckStatus('HAULING');
+        } else if (this.truck.status === 'DUMPING') {
+          // After dumping, go to loading zone
+          this.currentTarget = {
+            x: this.loadingZone.x,
+            y: this.loadingZone.y,
+            zone: 'LOADING',
+          };
+          this.updateTruckStatus('HAULING');
+        }
+      }
+      return;
     }
+
     // If we have a target and are hauling, move towards it
     if (this.currentTarget && this.truck.status === 'HAULING') {
       this.moveTowardsTarget();
+
+      // Check if we reached the target
+      const distanceToTarget = this.calculateDistance(
+        currentX,
+        currentY,
+        this.currentTarget.x,
+        this.currentTarget.y
+      );
+
+      // Consider reached if within 5 pixels
+      if (distanceToTarget < 5) {
+        this.truck.x = this.currentTarget.x;
+        this.truck.y = this.currentTarget.y;
+        this.isAtTarget = true;
+        this.timeAtTarget = 0;
+
+        // Set appropriate status based on which zone we reached
+        if (this.currentTarget.zone === 'LOADING') {
+          this.updateTruckStatus('LOADING');
+        } else {
+          this.updateTruckStatus('DUMPING');
+        }
+      }
+      return;
     }
   }
 
@@ -117,7 +171,7 @@ export class Simulation implements OnDestroy {
     const distance = Math.sqrt(dx * dx + dy * dy);
 
     // Move a significant portion of the distance (faster movement)
-    const moveDistance = Math.min(distance, 100);
+    const moveDistance = Math.min(distance, 100 + this.truck.speed * 5); // Move faster based on speed
 
     if (moveDistance > 1) {
       const ratio = moveDistance / distance;
@@ -130,7 +184,12 @@ export class Simulation implements OnDestroy {
     }
   }
 
-  // Update truck status and speed accordingly
+  private calculateDistance(x1: number, y1: number, x2: number, y2: number): number {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
   private updateTruckStatus(newStatus: TruckStatus): void {
     this.truck.status = newStatus;
 
