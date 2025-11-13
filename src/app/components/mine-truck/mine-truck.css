@@ -1,7 +1,7 @@
 .truck {
   position: absolute;
-  width: 80px;
-  height: 80px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
   display: flex;
   flex-direction: column;
@@ -26,17 +26,17 @@
 }
 
 .status-loading {
-  background-color: #ff9800;
+  background-color: var(--loading-color);
 }
 
 .status-hauling {
-  background-color: #4caf50;
+  background-color: var(--hauling-color);
 }
 
 .status-dumping {
-  background-color: #2196f3;
+  background-color: var(--dumping-color);
 }
 
 .status-idle {
-  background-color: #9e9e9e;
+  background-color: var(--idle-color);
 }

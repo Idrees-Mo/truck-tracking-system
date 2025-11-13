@@ -1,0 +1,9 @@
+<div class="status-legend">
+  <h3 class="legend-title">Status Legend</h3>
+  @for (item of statusItems; track $index) {
+  <div class="legend-item">
+    <div class="legend-color" [class]="item.class"></div>
+    <span>{{ item.label }}</span>
+  </div>
+  }
+</div>

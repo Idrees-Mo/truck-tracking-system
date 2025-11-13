@@ -1,0 +1,34 @@
+<div class="info-panel">
+  <h2 class="panel-title">Truck Information</h2>
+
+  <div class="truck-details">
+    <div class="detail-row">
+      <span class="detail-label">Truck ID:</span>
+      <span class="detail-value">T-001</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Status:</span>
+      <span class="detail-value">
+        <span [class]="getStatusIndicatorClass()"></span>
+        Idle
+      </span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Speed:</span>
+      <span class="detail-value">30 km/h</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Position:</span>
+      <span class="detail-value">(350, 100)</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Last Update:</span>
+      <span class="detail-value">N/A</span>
+    </div>
+  </div>
+  <app-status-legend></app-status-legend>
+  <div class="controls">
+    <button (click)="startSimulation()">Start Simulation</button>
+    <button (click)="stopSimulation()">Stop Simulation</button>
+  </div>
+</div>

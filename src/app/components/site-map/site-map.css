@@ -1,5 +1,5 @@
 .map-container {
-  background-color: #2a2a3a;
+  background-color: var(--bg-primary-color);
   border-radius: 10px;
   padding: 20px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -8,14 +8,14 @@
 .map-title {
   text-align: center;
   margin-bottom: 15px;
-  color: #ffa726;
+  color: var(--accent-color);
   font-size: 1.5rem;
 }
 
 .map {
   width: 1000px;
   height: 800px;
-  background-color: #3a3a4a;
+  background-color: var(--bg-secondary-color);
   border-radius: 8px;
   position: relative;
   overflow: hidden;
