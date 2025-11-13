@@ -44,6 +44,22 @@
   margin-right: 8px;
 }
 
+.status-idle {
+  background-color: var(--idle-color);
+}
+
+.status-loading {
+  background-color: var(--loading-color);
+}
+
+.status-hauling {
+  background-color: var(--hauling-color);
+}
+
+.status-dumping {
+  background-color: var(--dumping-color);
+}
+
 .controls {
   display: flex;
   justify-content: center;
