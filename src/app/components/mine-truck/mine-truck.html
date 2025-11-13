@@ -1,5 +1,5 @@
-@if (truck) {
-<div [class]="getStatusClass()" [style]="getTruckPositionStyle()">
+@if (truck$ | async; as truck) {
+<div [class]="getStatusClass(truck)" [style]="getTruckPositionStyle(truck)">
   <div class="truck-id">{{ truck.id }}</div>
   <div class="truck-speed">{{ truck.speed }} km/h</div>
 </div>

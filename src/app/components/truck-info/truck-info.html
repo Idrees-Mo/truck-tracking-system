@@ -1,6 +1,33 @@
 <div class="info-panel">
   <h2 class="panel-title">Truck Information</h2>
 
+  @if (truck$ | async; as truck) {
+  <div class="truck-details">
+    <div class="detail-row">
+      <span class="detail-label">Truck ID:</span>
+      <span class="detail-value">{{ truck.id }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Status:</span>
+      <span class="detail-value">
+        <span [class]="getStatusIndicatorClass(truck.status)"></span>
+        {{ getStatusText(truck.status) }}
+      </span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Speed:</span>
+      <span class="detail-value">{{ truck.speed }} km/h</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Position:</span>
+      <span class="detail-value">({{ truck.x }}, {{ truck.y }})</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Last Update:</span>
+      <span class="detail-value">{{ getFormattedLastUpdate(truck.lastUpdate) }}</span>
+    </div>
+  </div>
+  } @else {
   <div class="truck-details">
     <div class="detail-row">
       <span class="detail-label">Truck ID:</span>
@@ -9,26 +36,33 @@
     <div class="detail-row">
       <span class="detail-label">Status:</span>
       <span class="detail-value">
-        <span [class]="getStatusIndicatorClass()"></span>
+        <span class="status-indicator status-idle"></span>
         Idle
       </span>
     </div>
     <div class="detail-row">
       <span class="detail-label">Speed:</span>
-      <span class="detail-value">30 km/h</span>
+      <span class="detail-value">0 km/h</span>
     </div>
     <div class="detail-row">
       <span class="detail-label">Position:</span>
-      <span class="detail-value">(350, 100)</span>
+      <span class="detail-value">(0, 0)</span>
     </div>
     <div class="detail-row">
       <span class="detail-label">Last Update:</span>
       <span class="detail-value">N/A</span>
     </div>
   </div>
+  }
+
   <app-status-legend></app-status-legend>
+
   <div class="controls">
-    <button (click)="startSimulation()">Start Simulation</button>
-    <button (click)="stopSimulation()">Stop Simulation</button>
+    <button (click)="startSimulation()" [disabled]="isRunning" class="start-btn">
+      Start Simulation
+    </button>
+    <button (click)="stopSimulation()" [disabled]="!isRunning" class="stop-btn">
+      Stop Simulation
+    </button>
   </div>
 </div>
